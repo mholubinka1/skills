@@ -90,7 +90,7 @@ Each smell: _what it is_ → _how to fix_:
 - **Sample from an unreachable source counted as real**: flag logic that treats every stored sample as a fresh observation when the source marks some as unreachable or stale — the device's last value repeats through the outage and counts as evidence (held, on, below a threshold). Carry the reachability flag through the read, and exclude flagged samples.
 - **Partial aggregate shown as the full figure**: flag a sum, count, or average over a series presented as complete when rows can be missing or `NULL` (an unpriced interval, a forecast not yet published) — an incomplete total reads as the real one. Show the figure only when every expected row is present, or mark it partial.
 - **Windowed job with no run at startup**: flag a periodic job that must act inside a short time window but first runs one interval after the process starts — a restart late in the window misses that window entirely. Run the guarded check once at startup as well as on the interval.
-- **Setting applied outside its time in force**: flag data judged or recomputed against a setting not in force when the data occurred (one value across a mid-period change, a new period's value applied to an interval begun in the last) — part of the data meets the wrong value. Use the value in force at each item's own time.
+- **Setting applied outside its time in force**: flag data judged or recomputed against a setting not in force when the data occurred (one value across a mid-period change, a new period's value applied to an interval begun before it) — part of the data meets the wrong value. Use the value in force at each item's own time.
 
 ## Code Quality
 
